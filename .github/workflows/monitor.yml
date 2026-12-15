@@ -1,0 +1,39 @@
+name: Monitor Estoque Adulto Ideal
+
+on:
+  schedule:
+    # Roda a cada 5 minutos (mínimo permitido pelo GitHub Actions)
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # Permite rodar manualmente pelo botão "Run workflow"
+
+permissions:
+  contents: write # Necessário para salvar as atualizações no estado.json
+
+jobs:
+  verificar-estoque:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests
+
+      - name: Executar monitoramento
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python monitor.py
+
+      - name: Salvar estado atualizado no repositório
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add estado.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Atualiza estado do estoque" && git push)
