@@ -1,14 +1,14 @@
 {
   "Camiseta \"a\" Preta": {
-    "P": true,
+    "P": false,
     "M": false,
     "G": false,
-    "GG": true,
+    "GG": false,
     "G3": true
   },
   "Camiseta \"a\" Branca": {
-    "P": true,
-    "M": true,
+    "P": false,
+    "M": false,
     "G": false,
     "GG": false,
     "G3": true
